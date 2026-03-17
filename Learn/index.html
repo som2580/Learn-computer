@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn with devsom</title>
+    <link rel="shortcut icon" href="lear.jpg" type="image/jpeg">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Phetsarath:wght@400;700&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Phetsarath", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            a{
+                text-decoration: none;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #fff;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 4rem 5%;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .course-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.1);
+        }
+
+        .course-content {
+            padding: 2rem;
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .course-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .course-price small {
+            font-size: 1rem;
+            color: #999;
+            font-weight: normal;
+        }
+
+        .course-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .course-features li {
+            margin-bottom: 0.5rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .course-features i {
+            color: #667eea;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+        }
+
+        /* Registration Form */
+        .registration {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .form-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+        }
+
+        /* Student ID Section */
+        .student-id {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .id-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            color: #333;
+        }
+
+        .id-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 1rem 0;
+            letter-spacing: 2px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 10px;
+            padding: 1rem 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid #4caf50;
+        }
+
+        .toast.error {
+            border-left: 4px solid #f44336;
+        }
+
+        /*------------footer --------*/
+        .contact-section{
+    width:100%;
+    max-width:900px;
+    margin:auto;
+    padding:40px;
+    font-family:Arial, sans-serif;
+}
+
+.contact-title{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:30px;
+    font-weight:bold;
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.contact-card{
+    background:#ffffff;
+    border-radius:12px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.contact-card:hover{
+    transform:translateY(-5px);
+}
+
+.contact-icon{
+    font-size:40px;
+    margin-bottom:10px;
+}
+/* SECTION */
+.contact-section {
+    padding: 60px 20px;
+    background: #f9fafb;
+    text-align: center;
+}
+
+.contact-section h2 {
+    margin-bottom: 30px;
+}
+
+/* CONTAINER */
+.contact-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* INFO */
+.contact-info {
+    max-width: 300px;
+    text-align: left;
+}
+
+.contact-info p {
+    margin: 10px 0;
+}
+
+/* BUTTON */
+.btn-chat {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: #0084ff;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* FORM */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 300px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.contact-form button {
+    padding: 10px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* MAP */
+.map {
+    margin-top: 40px;
+}
+
+.map iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+    border-radius: 10px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .contact-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+.logo {
+    width: 100px;        /* กำหนดขนาดโลโก้ */
+    height: 100px;
+    border-radius: 50%;  /* ทำให้เป็นวงกลม */
+    border: 3px solid #4CAF50; /* ขอบสีเขียวสวยๆ เปลี่ยนสีได้ตามชอบ */
+    overflow: hidden;    /* ตัดส่วนเกินของรูปให้เป็นวงกลม */
+    display: flex;       /* จัดรูปให้อยู่ตรงกลาง */
+    align-items: center;
+    justify-content: center;
+    background: #fff;    /* สีพื้นหลัง */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* เงานิดๆ ดูมีมิติ */
+}
+
+.logo img {
+    width: 90%;  /* ให้รูปมี padding รอบ ๆ */
+    height: 90%;
+    object-fit: cover; /* ตัดรูปไม่บิดสัดส่วน */
+}
+
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo"><img src="./lear.jpg" alt=""></div>
+        <div class="nav-links">
+            <a href="#home">ໜ້າຫຼັກ</a>
+            <a href="#courses">ຄໍາຮຽນ</a>
+            <a href="#register">ລົງທະບຽນ</a>
+            <a href="#student-id">ລະຫັດນັກຮຽນ</a>
+        </div>
+    </nav>
+
+    <!-- Loading Animation -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>ຮຽນພື້ນຖານຄອມພິວເຕີ</h1>
+            <p>ພັດທະນາທັກສະໄອທີຂອງທ່ານກັບພວກເຮົາ ຮຽນງ່າຍ ເຂົ້າໃຈໄວ ນຳໄປໃຊ້ງານໄດ້ຈິງ</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="#register" class="btn-submit" style="width: auto; padding: 1rem 2rem;">ເລີ່ມຮຽນເລີຍ</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://media.istockphoto.com/id/2226298846/photo/businesswomen-collaborating-on-laptops-in-a-modern-office-setting.jpg?s=2048x2048&w=is&k=20&c=3fu6mBZ_Ajc4t6VYdokz_5-jbyOo2gW-XI_NfHxt_0w=" alt="Hero Image">
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <div class="section-title">
+            <h2>ຄອດຮຽນຂອງພວກເຮົາ</h2>
+            <p>ເລືອກຄອດທີ່ເໝາະສົມສຳລັບທ່ານ ລາຄານີ້ສະເພາະ 5 ຄົນແລກເທົານັ້ນ</p>
+        </div>
+        <div class="course-grid">
+            <!-- Course 1 -->
+            <div class="course-card">
+                <div class="discount-badge">ແຈກປຶ້ມ</div>
+                <div class="course-image">
+                    <img src="https://plus.unsplash.com/premium_vector-1682269971961-a023bbdf6e76?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Microsoft Office">
+                </div>
+                <div class="course-content">
+                    <h3 class="course-title">Microsoft Office</h3>
+                    <div class="course-price">650,000 ກີບ <small>ປົກກະຕິ 950,000 ກີບ</small></div>
+                    <ul class="course-features">
+                        <li><i>✓</i> ແຈກໃຫ້ປີ້ມຮຽນ</li>
+                        <li><i>✓</i> Microsoft word, Excel, Powerpoint</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="course-card">
+                <div class="discount-badge">ແຈກເຄື່ອງມື</div>
+                <div class="course-image">
+                    <img src="https://plus.unsplash.com/premium_vector-1682269971961-a023bbdf6e76?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Photoshop">
+                </div>
+                <div class="course-content">
+                    <h3 class="course-title">ເຮັດຮູບຕິດບັດ</h3>
+                    <div class="course-price">650,000 ກີບ <small>ປົກກະຕິ 950,000 ກີບ</small></div>
+                    <ul class="course-features">
+                        <li><i>✓</i> ແຈກເຄື່ອງມື ຊຸດແຕ່ງຮູບ</li>
+                        <li><i>✓</i> ສອນເຮັດຮູບຕິດບັດ ຊາຍ/ຍິງ</li>
+                        <li><i>✓</i> ພື້ນຖານ Photoshop</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Course 3 -->
+            <div class="course-card">
+                <div class="discount-badge">ແຈກເທມເພລດ</div>
+                <div class="course-image">
+                    <img src="https://media.istockphoto.com/id/2226298846/photo/businesswomen-collaborating-on-laptops-in-a-modern-office-setting.jpg?s=2048x2048&w=is&k=20&c=3fu6mBZ_Ajc4t6VYdokz_5-jbyOo2gW-XI_NfHxt_0w=" alt="Design">
+                </div>
+                <div class="course-content">
+                    <h3 class="course-title">ບັດເຊີນ</h3>
+                    <div class="course-price">650,000 ກີບ <small>ປົກກະຕິ 950,000 ກີບ</small></div>
+                    <ul class="course-features">
+                        <li><i>✓</i> ງານແຕ່ງ ງານວັດ ຂຶ້ນເຮືອນໃໝ່</li>
+                        <li><i>✓</i> ງານບວດ ງານສ້າງສັນ</li>
+                        <li><i>✓</i> ແຈກເທມເພລດກ່ຽວກັບງານ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="registration" id="register">
+        <div class="section-title">
+            <h2>ລົງທະບຽນຮຽນ</h2>
+            <p>ກະລຸນາຕື່ມຂໍ້ມູນເພື່ອສະໝັກຮຽນກັບພວກເຮົາ</p>
+        </div>
+        <div class="form-container">
+            <div class="form-header">
+                <h3>📝 ຟອມລົງທະບຽນ</h3>
+                <p>ກະລຸນາຕື່ມຂໍ້ມູນໃຫ້ຄົບຖ້ວນ</p>
+            </div>
+            <div class="form-body">
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label>ຊື່-ນາມສະກຸນ</label>
+                        <div class="form-row">
+                            <input type="text" id="firstName" placeholder="ຊື່" required>
+                            <input type="text" id="lastName" placeholder="ນາມສະກຸນ" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ບ້ານ</label>
+                        <input type="text" id="village" placeholder="ບ້ານ" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ເມືອງ</label>
+                            <input type="text" id="district" placeholder="ເມືອງ" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ແຂວງ</label>
+                            <input type="text" id="province" placeholder="ແຂວງ" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ເລືອກຄໍສທີ່ຕ້ອງການຮຽນ</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="course" id="course1" value="microsoft office" checked>
+                                <label for="course1">Microsoft Office</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="course" id="course2" value="ເຮັດຮູບຕິດບັດ">
+                                <label for="course2">ເຮັດຮູບຕິດບັດ</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="course" id="course3" value="ອອກແບບງານພິທີ">
+                                <label for="course3">ບັດເຊີນ</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">ລົງທະບຽນ</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student ID Section -->
+    <section class="student-id" id="student-id">
+        <h2>ລະຫັດນັກຮຽນອັດຕະໂນມັດ</h2>
+        <p>ລະຫັດນັກຮຽນຂອງທ່ານຈະຖືກສ້າງຫຼັງຈາກລົງທະບຽນ</p>
+        <div class="id-container">
+            <div style="font-size: 1.2rem; margin-bottom: 1rem;">🎓 ລະຫັດນັກຮຽນ</div>
+            <div class="id-number" id="studentIdDisplay">STU-XXXX-XXXX</div>
+            <div id="studentNameDisplay" style="color: #666; margin-top: 1rem;"></div>
+        </div>
+    </section>
+
+
+
+
+        <section class="contact-section">
+            <h2>ຊ່ອງທາງຕິດຕໍ່</h2>
+
+            <div class="contact-container">
+
+                <!-- LEFT: INFO -->
+                <div class="contact-info">
+                    <p>📞 020 95922572</p>
+                    <p>📧 spschannel30@gmail.com</p>
+                    <p><a style="text-decoration: none;" href="https://www.facebook.com/share/18L7LCt2ep/"> 🌐 Facebook: SPS Channel</a></p>
+
+                    <!-- Messenger Button -->
+                    <a style="text-decoration: none;" href="https://www.facebook.com/share/18L7LCt2ep/" target="_blank" class="btn-chat">
+                        💬 ເຊັດຜ່ານ Messenger
+                    </a>
+                </div>
+
+                            <!-- START: CONTACT FORM -->
+            <form class="contact-form" id="contactForm" 
+                action="https://formspree.io/f/YOUR_ENDPOINT_HERE" 
+                method="POST">
+
+            <input type="text" name="name" placeholder="ຊື່" required>
+
+            <input type="email" name="email" placeholder="ອີເມວ" required>
+
+            <textarea name="message" placeholder="ພິມຂໍ້ຄວາມ...." required></textarea>
+
+            <button type="submit">ສົງຂໍ້ຄວາມ ຍັງບໍພ້ອມໃຊ້ງານ</button>
+            </form>
+
+            </div>
+
+            <!-- GOOGLE MAP -->
+            <div class="map">
+                <iframe 
+                    src="https://www.google.com/maps?q=Vientiane&output=embed">
+                </iframe>
+            </div>
+        </section>
+
+
+
+
+    <!--footer-->
+    <footer class="footer">
+        <p>© 2026  ສອນຄອມພິວເຕີ</p>
+        <p style="margin-top: 1rem; opacity: 0.8;">ດູແລຕະຫຼອດການຮຽນ</p>
+    </footer>
+
+    <script>
+        // ຟັງຊັນສ້າງລະຫັດນັກຮຽນອັດຕະໂນມັດ
+        function generateStudentId() {
+            const prefix = 'STU';
+            const date = new Date();
+            const year = date.getFullYear().toString().slice(-2);
+            const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+            return `${prefix}-${year}${random}`;
+        }
+
+        // ຟັງຊັນບັນທຶກຂໍ້ມູນໃສ່ Google Sheets
+        async function saveToGoogleSheets(data) {
+            // URL ຂອງ Google Apps Script Web App
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbx9R_9M5QhNsnJ7g6DMyoh8eFWuGNmEfeSh369t1ZcW12vRl5Kflqyid8H2LySFS1TPLg/exec';
+            
+            try {
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                return true;
+            } catch (error) {
+                console.error('Error:', error);
+                return false;
+            }
+        }
+
+        // ຈັດການການສົ່ງຟອມ
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // ສະແດງ loading
+            document.getElementById('loading').classList.add('active');
+            
+            // ຮັບຄ່າຈາກຟອມ
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const village = document.getElementById('village').value;
+            const district = document.getElementById('district').value;
+            const province = document.getElementById('province').value;
+            const course = document.querySelector('input[name="course"]:checked').value;
+            
+            // ສ້າງລະຫັດນັກຮຽນ
+            const studentId = generateStudentId();
+            
+            // ກຽມຂໍ້ມູນສຳລັບສົ່ງ
+            const formData = {
+                timestamp: new Date().toLocaleString('lo-LA'),
+                studentId: studentId,
+                firstName: firstName,
+                lastName: lastName,
+                fullName: `${firstName} ${lastName}`,
+                village: village,
+                district: district,
+                province: province,
+                course: course,
+                registrationDate: new Date().toISOString()
+            };
+            
+            // ສະແດງລະຫັດນັກຮຽນ
+            document.getElementById('studentIdDisplay').textContent = studentId;
+            document.getElementById('studentNameDisplay').textContent = `ທ່ານ ${firstName} ${lastName}`;
+            
+            // ບັນທຶກໃສ່ Google Sheets
+            const saved = await saveToGoogleSheets(formData);
+            
+            // ຊ່ອນ loading
+            document.getElementById('loading').classList.remove('active');
+            
+            // ສະແດງ toast notification
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            if (saved) {
+                toastMessage.textContent = 'ລົງທະບຽນສຳເລັດ! ລະຫັດນັກຮຽນຂອງທ່ານແມ່ນ ' + studentId;
+                toast.className = 'toast show success';
+                
+                // ຣີເຊັດຟອມ
+                this.reset();
+                
+                // ເລື່ອນໄປທີ່ສ່ວນລະຫັດນັກຮຽນ
+                document.getElementById('student-id').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                toastMessage.textContent = 'ເກີດຂໍ້ຜິດພາດ ກະລຸນາລອງອີກຄັ້ງ';
+                toast.className = 'toast show error';
+            }
+            
+            // ຊ່ອນ toast ຫຼັງຈາກ 3 ວິນາທີ
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        //foooterrrrrrrrrrrrr
+        function sendMessage(e){
+            e.preventDefault();
+            alert("ສົງຂໍຄວາມແລ້ວ!");
+        }
+
+        
+    </script>
+</body>
+</html>
